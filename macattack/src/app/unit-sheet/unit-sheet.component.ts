@@ -46,8 +46,8 @@ export class UnitSheetComponent {
       // For MACs, only show hitboxes up to the class number
       return hitboxIndex < unit.class;
     } else {
-      // For auxiliary units, show all hitboxes (they have their own styling)
-      return true;
+      // For auxiliary units, grey out MAC class hitboxes (0, 1, 2) and show auxiliary hitboxes (3, 4)
+      return hitboxIndex >= 3;
     }
   }
 
