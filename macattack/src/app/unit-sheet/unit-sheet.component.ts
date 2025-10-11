@@ -111,9 +111,8 @@ export class UnitSheetComponent {
         if (this.isMAC(unit) && slot > 1 && (module.weapon?.power || 0) > unit.class) return false;
       }
       if (module.type === 'weapon' && module.weapon?.isBrawl) {
-        if (this.isAuxiliaryType(unit, 'infantry') && (module.weapon?.power || 0) != 2) return false;
-        if (this.isAuxiliaryType(unit, 'vehicle') && (module.weapon?.power || 0) != 1) return false;
-        if (this.isMAC(unit) && (module.weapon?.power || 0) != unit.class) return false;
+        // All brawl weapons now have power 2
+        if ((module.weapon?.power || 0) != 2) return false;
       }
       return true; // All weapons are available to all unit types
     });

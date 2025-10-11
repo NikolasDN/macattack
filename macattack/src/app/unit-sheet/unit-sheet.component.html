@@ -17,6 +17,9 @@
                  <td class="s2" rowspan="7" style="width: 300px; padding: 4px; box-sizing: border-box; vertical-align: top;">
              <input *ngIf="!printMode" #fileInput type="file" accept="image/png,image/jpeg,image/jpg" style="display: none;" (change)="onImageSelected($event)" />
                            <img *ngIf="getImageSrc(unit.image)" [src]="getImageSrc(unit.image)" (click)="triggerFileInput()" [style]="getImageStyle()" [style.cursor]="printMode ? 'default' : 'pointer'" />
+                           <div *ngIf="!getImageSrc(unit.image)" (click)="triggerFileInput()" [style.cursor]="printMode ? 'default' : 'pointer'" style="width: 100%; height: 132px; display: flex; align-items: center; justify-content: center; border: 1px solid #ddd; background-color: #f9f9f9; color: #666; font-size: 14px; text-align: center;">
+                               Click to upload image
+                           </div>
          </td>
     </tr>
     <tr style="height: 20px">

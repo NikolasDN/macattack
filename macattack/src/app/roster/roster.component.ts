@@ -57,7 +57,7 @@ export class RosterComponent implements OnInit {
       name: "(your unit name)",
       class: 1,
       modules: [],
-      image: this.images.getDefaultImage()
+      image: ""
     };
     this.force.units.push(newMAC);
     this.validateForce();
@@ -224,9 +224,9 @@ export class RosterComponent implements OnInit {
           .filter((module): module is Module => module !== null);
       }
       
-      // Restore default image only if the image is empty (for backward compatibility)
-      if (!unit.image || unit.image === '') {
-        unit.image = this.images.getDefaultImage();
+      // Keep empty image string - no default image
+      if (!unit.image) {
+        unit.image = '';
       }
       
       return unit;
@@ -275,7 +275,7 @@ export class RosterComponent implements OnInit {
         name: macNames[i] || `MAC-${i + 1}`,
         class: macClass,
         modules: [...modules], // Create a new array to ensure change detection
-        image: this.images.getDefaultImage()
+        image: ""
       };
       this.force.units.push(mac);
     }
@@ -297,7 +297,7 @@ export class RosterComponent implements OnInit {
             type: auxType,
             formationSize: 1, // Start with formation size 1
             modules: [...modules], // Create a new array to ensure change detection
-            image: this.images.getDefaultImage()
+            image: ""
           };
           this.force.units.push(aux);
           
@@ -390,7 +390,8 @@ export class RosterComponent implements OnInit {
         if (slot > 1 && (module.weapon?.power || 0) > macClass) return false;
       }
       if (module.type === 'weapon' && module.weapon?.isBrawl) {
-        if ((module.weapon?.power || 0) != macClass) return false;
+        // All brawl weapons now have power 2
+        if ((module.weapon?.power || 0) != 2) return false;
       }
       return true;
     });
@@ -438,8 +439,8 @@ export class RosterComponent implements OnInit {
         if (auxType === 'vehicle' && (module.weapon?.power || 0) > 2) return false;
       }
       if (module.type === 'weapon' && module.weapon?.isBrawl) {
-        if (auxType === 'infantry' && (module.weapon?.power || 0) != 2) return false;
-        if (auxType === 'vehicle' && (module.weapon?.power || 0) != 1) return false;
+        // All brawl weapons now have power 2
+        if ((module.weapon?.power || 0) != 2) return false;
       }
       return true;
     });
