@@ -79,7 +79,7 @@ export class RosterComponent implements OnInit {
     const auxiliaries = this.force.units.filter(unit => !this.utils.isMAC(unit));
 
     if (macs.length < 3) {
-      this.validationMessages.push("Your force needs to consist of at least 3 MACs");
+      this.validationMessages.push("Your force needs at least 3 MACs");
     }
 
     if (auxiliaries.length > macs.length) {
