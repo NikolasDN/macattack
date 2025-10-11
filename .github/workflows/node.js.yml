@@ -31,5 +31,5 @@ jobs:
     - name: Deploy to Azure
       uses: TravisSpomer/deploy-to-azure-storage@v1.4.0
       with:
-        source-path: dist
+        source-path: dist/macattack/browser
         sas-url: ${{ secrets.DEPLOY_SAS_URL }}
