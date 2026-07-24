@@ -44,7 +44,7 @@ export class UtilsService {
     // ⚙️ Common Hardware (name, applicableTo, effect)
     { type: "hardware", hardware: { name: "Aerodrive", applicableTo: "V", effect: "Ignore terrain and collisions. Motion 3." } },
     { type: "hardware", hardware: { name: "Amplifier", applicableTo: "M", effect: "Increase weapon power by 1." } },
-    { type: "hardware", hardware: { name: "Armour", applicableTo: "V", effect: "Ignore hits on 5+ (3+ with 2 modules)." } },
+    { type: "hardware", hardware: { name: "Armour", applicableTo: "A", effect: "Ignore hits on 5+ (3+ with 2 modules)." } },
     { type: "hardware", hardware: { name: "Booster", applicableTo: "A", effect: "Heat = class to move 3\" once per attack turn." } },
     { type: "hardware", hardware: { name: "Carrier", applicableTo: "A", effect: "Keep up to 2 infantry off the board. Deploy on their move activation." } },
     { type: "hardware", hardware: { name: "Casing", applicableTo: "M", effect: "Take internal damage to this module instead." } },
