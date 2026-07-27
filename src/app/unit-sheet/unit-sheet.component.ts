@@ -95,13 +95,13 @@ export class UnitSheetComponent {
   getAvailableModules(unit: MAC | AuxiliaryUnit, slot: number): Module[] {
     return this.utils.allModules.filter(module => {
       if (module.type === 'hardware') {
-        const applicableTo = module.hardware?.applicableTo;
+        const applicableTo = module.hardware?.applicableTo ?? [];
         if (this.isMAC(unit)) {
-          return applicableTo === 'M' || applicableTo === 'A';
+          return applicableTo.includes('M');
         } else if (unit.type === 'infantry') {
-          return applicableTo === 'I' || applicableTo === 'A';
+          return applicableTo.includes('I');
         } else if (unit.type === 'vehicle') {
-          return applicableTo === 'V' || applicableTo === 'A';
+          return applicableTo.includes('V');
         }
       }
       if (module.type === 'weapon' && !module.weapon?.isBrawl) {

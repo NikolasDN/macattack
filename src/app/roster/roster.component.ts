@@ -382,8 +382,7 @@ export class RosterComponent implements OnInit {
   private getAvailableModulesForMAC(macClass: number, slot: number): Module[] {
     return this.utils.allModules.filter(module => {
       if (module.type === 'hardware') {
-        const applicableTo = module.hardware?.applicableTo;
-        return applicableTo === 'M' || applicableTo === 'A';
+        return module.hardware?.applicableTo?.includes('M') ?? false;
       }
       if (module.type === 'weapon' && !module.weapon?.isBrawl) {
         if (slot === 1 && (module.weapon?.power || 0) > macClass + 1) return false;
@@ -427,11 +426,11 @@ export class RosterComponent implements OnInit {
   private getAvailableModulesForAuxiliary(auxType: 'infantry' | 'vehicle'): Module[] {
     return this.utils.allModules.filter(module => {
       if (module.type === 'hardware') {
-        const applicableTo = module.hardware?.applicableTo;
+        const applicableTo = module.hardware?.applicableTo ?? [];
         if (auxType === 'infantry') {
-          return applicableTo === 'I' || applicableTo === 'A';
+          return applicableTo.includes('I');
         } else { // vehicle
-          return applicableTo === 'V' || applicableTo === 'A';
+          return applicableTo.includes('V');
         }
       }
       if (module.type === 'weapon' && !module.weapon?.isBrawl) {
@@ -593,7 +592,7 @@ export class RosterComponent implements OnInit {
         
         const availableModules = this.utils.allModules.filter(module => {
           if (module.type === 'hardware') {
-            return module.hardware?.applicableTo === 'M';
+            return module.hardware?.applicableTo?.includes('M') ?? false;
           }
           return true;
         });
