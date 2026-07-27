@@ -70,6 +70,7 @@ export class RosterComponent implements OnInit {
 
   copyUnitSheet(index: number) {
     const copy: MAC | AuxiliaryUnit = JSON.parse(JSON.stringify(this.force.units[index]));
+    copy.modules = this.rematchModules(copy.modules);
     this.force.units.splice(index + 1, 0, copy);
     this.validateForce();
   }
@@ -211,22 +212,7 @@ export class RosterComponent implements OnInit {
     // Reconstruct modules for each unit and restore default images if needed
     loadedForce.units = loadedForce.units.map((unit: MAC | AuxiliaryUnit) => {
       if (unit.modules) {
-        unit.modules = unit.modules
-          .map((module: Module | null) => {
-            if (module) {
-              // Find the matching module from allModules to ensure proper structure
-              const matchingModule = this.utils.allModules.find(m => {
-                if (module.type === 'weapon' && m.type === 'weapon') {
-                  return m.weapon?.name === module.weapon?.name;
-                } else if (module.type === 'hardware' && m.type === 'hardware') {
-                  return m.hardware?.name === module.hardware?.name;
-                }
-                return false;
-              });
-              return matchingModule || module;
-            }
-            return null;
-          })
+        unit.modules = this.rematchModules(unit.modules)
           .filter((module): module is Module => module !== null);
       }
       
@@ -240,6 +226,22 @@ export class RosterComponent implements OnInit {
 
     this.force = loadedForce;
     this.validateForce();
+  }
+
+  /** Re-link modules to the shared allModules references so select bindings match. */
+  private rematchModules(modules: ModuleOrNull[]): ModuleOrNull[] {
+    return modules.map((module) => {
+      if (!module) return null;
+      return this.utils.allModules.find(m => {
+        if (module.type === 'weapon' && m.type === 'weapon') {
+          return m.weapon?.name === module.weapon?.name;
+        }
+        if (module.type === 'hardware' && m.type === 'hardware') {
+          return m.hardware?.name === module.hardware?.name;
+        }
+        return false;
+      }) || module;
+    });
   }
 
   deleteSavedForce(key: string) {
