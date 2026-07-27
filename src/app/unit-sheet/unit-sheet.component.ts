@@ -25,6 +25,7 @@ export class UnitSheetComponent {
   };
   @Input() printMode: boolean = false;
   @Output() unitChanged = new EventEmitter<MAC | AuxiliaryUnit>();
+  @Output() copyUnit = new EventEmitter<void>();
   @Output() deleteUnit = new EventEmitter<void>();
 
   constructor(private utils: UtilsService) {}

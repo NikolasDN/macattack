@@ -22,7 +22,7 @@
     <!-- Unit Sheets -->
     <div class="roster-units">
         <div *ngFor="let unit of force.units; let i = index" class="unit-sheet-container">
-            <app-unit-sheet [unit]="force.units[i]" [printMode]="printMode" (unitChanged)="onUnitChanged($event, i)" (deleteUnit)="removeUnitSheet(i)"></app-unit-sheet>
+            <app-unit-sheet [unit]="force.units[i]" [printMode]="printMode" (unitChanged)="onUnitChanged($event, i)" (copyUnit)="copyUnitSheet(i)" (deleteUnit)="removeUnitSheet(i)"></app-unit-sheet>
         </div>
     </div>
 

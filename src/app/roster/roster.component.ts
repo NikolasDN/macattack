@@ -68,6 +68,12 @@ export class RosterComponent implements OnInit {
     this.validateForce();
   }
 
+  copyUnitSheet(index: number) {
+    const copy: MAC | AuxiliaryUnit = JSON.parse(JSON.stringify(this.force.units[index]));
+    this.force.units.splice(index + 1, 0, copy);
+    this.validateForce();
+  }
+
   onUnitChanged(unit: MAC | AuxiliaryUnit, index: number) {
     this.force.units[index] = unit;
     this.validateForce();
